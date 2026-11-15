@@ -1,24 +1,12 @@
 
 @props(['reward'])
 
-@php
-    $icon = match($reward['name']) {
-        'Free Latte' => 'coffee',
-        'Free Croissant' => 'cookie',
-        'Cheesecake Slice' => 'cake',
-        'Walaa Mug' => 'gift',
-        'Blueberry Muffin' => 'cookie',
-        default => 'gift',
-    };
 
-    $tileColor = match($reward['name']) {
-        'Free Latte' => 'bg-latte-bg text-latte',
-        'Free Croissant' => 'bg-latte-bg text-latte',
-        'Cheesecake Slice' => 'bg-rose-bg text-rose',
-        'Walaa Mug' => 'bg-matcha-bg text-matcha',
-        default => 'bg-[#ECE7DD] text-muted',
-    };
+@php
+    $icon = $reward['icon'] ?? 'gift';
+    $tileColor = $reward['color'] ?? 'bg-[#ECE7DD] text-muted';
 @endphp
+
 
 <div class="flex flex-wrap items-center gap-4 rounded-[24px] border border-line bg-surface p-4 shadow-sm
     @if(! $reward['active']) opacity-50 @endif">
