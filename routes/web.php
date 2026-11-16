@@ -20,3 +20,4 @@ Route::get('/me/scan', [CustomerHomeController::class, 'scan'])->name('customer.
 Route::get('/me/rewards/{id}', [CustomerRewardController::class, 'show'])
     ->whereNumber('id')
     ->name('customer.reward');
+Route::post('/me/scan', [CustomerHomeController::class, 'scanStore'])->name('customer.scan.submit');
