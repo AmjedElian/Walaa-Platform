@@ -2,8 +2,48 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@source inline("bg-latte-bg bg-honey-bg bg-rose-bg bg-matcha-bg text-latte text-honey text-rose text-matcha");
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+    --color-cream: #FBF6EE;    
+    --color-surface: #FFFDF9; 
+    --color-line: #EFE5D6;   
+    --color-espresso: #4A3326; 
+    --color-espresso-hover: #5E4232;
+    --color-ink: #2B1D14;    
+    --color-muted: #7A6656;     
+    --color-foam: #FFF8EE;     
+    --color-caramel: #C8864A;
+
+    --color-latte-bg: #F3E3CF;  --color-latte: #8A5A2B;
+    --color-honey-bg: #F8E9C4;  --color-honey: #8A6416;
+    --color-rose-bg: #F6DEDA;   --color-rose: #9B3D3A;
+    --color-matcha-bg: #E3EDD5; --color-matcha: #3F5F24;
+}
+
+@layer components {
+    .card {
+        @apply rounded-[28px] border border-line bg-surface shadow-[0_10px_30px_rgba(74,51,38,0.07)];
+    }
+    .btn-primary {
+        @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-espresso px-6
+               font-extrabold text-foam shadow-lg shadow-espresso/25 transition hover:bg-espresso-hover;
+    }
+    .btn-secondary {
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-line
+               bg-surface px-5 font-extrabold text-ink transition hover:border-caramel;
+    }
+}
+
+@utility cafe-glow {
+    background:
+        radial-gradient(120% 50% at 100% 0%, #F1DCC2 0%, transparent 60%),
+        radial-gradient(90% 40% at 0% 5%, #E3EDD5 0%, transparent 60%),
+        #FBF6EE;
 }
