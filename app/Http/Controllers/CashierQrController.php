@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\SampleData;
+
 class CashierQrController extends Controller
 {
     public function index()
     {
-        return view('cashier.qr');
+        $items = SampleData::menuItems();
+
+        return view('cashier.qr', compact('items'));
     }
 }
