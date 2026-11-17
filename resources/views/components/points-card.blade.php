@@ -1,10 +1,17 @@
 @props(['points' => 0])
 
-<div style="background:linear-gradient(135deg, #4A3326, #7A5136); border-radius:30px; padding:24px; color:#fef3c7; position:relative; overflow:hidden;">
-    <div style="font-size:14px; opacity:0.9;">Your points</div>
-    <div style="font-size:66px; font-weight:800; line-height:1; margin:8px 0;">{{ $points }}</div>
-    <div style="display:inline-flex; align-items:center; gap:6px; background:#facc15; color:#4A3326; padding:6px 12px; border-radius:20px; font-size:13px; font-weight:700;">
-        ⭐ Up to 3 points per visit
-    </div>
-    <div style="position:absolute; left:20px; bottom:10px; font-size:80px; opacity:0.15;">☕</div>
+<div {{ $attributes->merge(['class' => 'relative flex flex-col gap-1.5 overflow-hidden rounded-[30px] bg-linear-to-br from-[#4A3326] to-[#7A5136] p-6 text-foam shadow-[0_14px_30px_rgba(74,51,38,0.3)]']) }}>
+
+    {{-- Decorative cup (big, faded, top right) --}}
+    <x-icon name="coffee" size="140" stroke-width="1.5"
+            class="pointer-events-none absolute -right-6 -top-5 rotate-12 text-foam/15" />
+
+    <span class="text-[15px] font-bold text-[#F1DCC2]">Your points</span>
+
+    <span class="font-display text-[66px] font-bold leading-none">{{ $points }}</span>
+
+    <span class="mt-2 inline-flex items-center gap-1.5 self-start rounded-full bg-honey-bg px-3 py-1.5 text-[13px] font-extrabold text-ink">
+        <x-icon name="star" size="13" stroke-width="0" fill="currentColor" />
+        Up to 3 points per visit
+    </span>
 </div>

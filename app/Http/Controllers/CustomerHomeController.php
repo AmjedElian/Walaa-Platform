@@ -2,62 +2,64 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Support\SampleData;
+use Illuminate\Http\Request;
 
 class CustomerHomeController extends Controller
 {
+    // TEMPORARY DEMO CODE - in Phase 2 every QR gets a random one-time token from the database
+    private const DEMO_CODE = 'CAT-123';
+    private const POINTS_PER_QR = 3;
+
+    // GET /me  → customer home
     public function index()
     {
         $customer = SampleData::customer();
+
         $rewards = collect(SampleData::rewards())
-            ->where('active', true)
-            ->sortBy('cost')
+            ->where('active', true)   // hidden rewards are not shown to customers
+            ->sortBy('cost')          // cheapest first
             ->values()
             ->all();
 
-        return view('customer.home', compact('customer', 'rewards'));
+        $hour = now('Asia/Amman')->hour;
+        $greeting = match (true) {
+            $hour < 12 => 'Good morning,',
+            $hour < 18 => 'Good afternoon,',
+            default    => 'Good evening,',
+        };
+
+        return view('customer.home', compact('customer', 'rewards', 'greeting'));
     }
 
+    // GET /me/scan  → camera + demo QR (no result yet)
     public function scan()
     {
         $customer = SampleData::customer();
-        return view('customer.scan', compact('customer'));
+        $demoCode = self::DEMO_CODE;
+        $result   = null;
+
+        return view('customer.scan', compact('customer', 'demoCode', 'result'));
     }
 
+    // POST /me/scan  → check the code and show the result
     public function scanStore(Request $request)
     {
         $request->validate([
-            'code' => 'required|string',
+            'code' => ['required', 'string', 'max:50'],
         ]);
 
         $customer = SampleData::customer();
-
-        if ($request->code !== 'CAT-123') {
-            return view('customer.scan', [
-                'customer' => $customer,
-                'result' => ['success' => false, 'points' => 0, 'balance' => $customer['points']],
-            ]);
-        }
+        $demoCode = self::DEMO_CODE;
+        $success  = strtoupper(trim($request->input('code'))) === self::DEMO_CODE;
+        $earned   = $success ? self::POINTS_PER_QR : 0;
 
         $result = [
-            'success' => true,
-            'points'  => 3,
-            'balance' => $customer['points'] + 3,
+            'success' => $success,
+            'points'  => $earned,
+            'balance' => $customer['points'] + $earned,
         ];
 
-        return view('customer.scan', compact('customer', 'result'));
-    }
-
-    public function reward($id)
-    {
-        $customer = SampleData::customer();
-        $reward = collect(SampleData::rewards())->firstWhere('id', (int) $id);
-
-        if (!$reward || !$reward['active']) {
-            abort(404);
-        }
-
-        return view('customer.reward', compact('customer', 'reward'));
+        return view('customer.scan', compact('customer', 'demoCode', 'result'));
     }
 }
