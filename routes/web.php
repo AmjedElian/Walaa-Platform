@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\CustomerLoginController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -9,3 +9,4 @@ Route::get('/', function () {
 Route::get('/home', function () {
     return view('welcome');
 });
+Route::get('/customer/login', [CustomerLoginController::class, 'show'])->name('customer.login');
