@@ -57,6 +57,8 @@ class RewardController extends Controller
     // DELETE /cashier/rewards/{reward}  (Nesreen)
     public function destroy(Reward $reward)
     {
-        //
+        $reward->delete();
+
+        return redirect()->route('rewards.index');
     }
 }

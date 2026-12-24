@@ -1,4 +1,3 @@
-
 @props(['reward'])
 
 
@@ -66,11 +65,16 @@
             <x-icon name="pencil" />
         </button>
 
-        <button type="button"
-            aria-label="Delete reward"
-            class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECE1] text-muted">
-            <x-icon name="trash" />
-        </button>
+        <form method="POST" action="{{ route('rewards.destroy', $reward['id']) }}"
+            onsubmit="return confirm('Delete this reward?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit"
+                aria-label="Delete reward"
+                class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECE1] text-muted">
+                <x-icon name="trash" />
+            </button>
+        </form>
 
     </div>
 
