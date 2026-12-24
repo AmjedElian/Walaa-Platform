@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Reward;
-use App\Support\SampleData;
+
 use Illuminate\Http\Request;
 
 class RewardController extends Controller
@@ -12,7 +12,7 @@ class RewardController extends Controller
     public function index()
     {
         // TEMPORARY SAMPLE DATA - to be replaced with the Reward model
-        $rewards = SampleData::rewards();
+        $rewards = Reward::latest('id')->get();
 
         $lastScan = [
             'reward' => 'Free Latte',
@@ -38,9 +38,9 @@ class RewardController extends Controller
 
     // GET /cashier/rewards/{reward}  (Raneem)
     public function show(Reward $reward)
-    {
-        //
-    }
+{
+    return view('rewards.show', compact('reward'));
+}
 
     // GET /cashier/rewards/{reward}/edit  (Saad)
     public function edit(Reward $reward)
