@@ -27,13 +27,24 @@ class RewardController extends Controller
     // GET /cashier/rewards/create  (Sadeel)
     public function create()
     {
-        //
+        return view('rewards.create');
     }
 
     // POST /cashier/rewards  (Sadeel)
     public function store(Request $request)
     {
-        //
+         $data = $request->validate([
+        'name'   => ['required', 'string', 'max:100'],
+        'cost'   => ['required', 'integer', 'min:1'],
+        'stock'  => ['nullable', 'integer', 'min:0'],
+        'active' => ['required', 'boolean'],
+        'icon'   => ['required', 'in:coffee,cup-soda,cookie,cake,gift'],
+        'color'  => ['required', 'in:latte,honey,rose,matcha'],
+    ]);
+
+    Reward::create($data);
+
+    return redirect()->route('rewards.index');
     }
 
     // GET /cashier/rewards/{reward}  (Raneem)
