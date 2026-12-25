@@ -1,1 +1,1 @@
-//
+import './cashier-qr';
