@@ -1,12 +1,10 @@
-
 @props(['reward'])
-
 
 @php
     $icon = $reward['icon'] ?? 'gift';
-    $tileColor = $reward['color'] ?? 'bg-[#ECE7DD] text-muted';
+    $color = $reward['color'] ?? 'latte';
+    $tileColor = "bg-{$color}-bg text-{$color}";
 @endphp
-
 
 <div class="flex flex-wrap items-center gap-4 rounded-[24px] border border-line bg-surface p-4 shadow-sm
     @if(! $reward['active']) opacity-50 @endif">
@@ -20,7 +18,10 @@
     <div class="min-w-[120px] flex-1">
 
         <h3 class="font-bold text-ink">
-            {{ $reward['name'] }}
+            <a href="{{ route('rewards.show', $reward) }}"
+               class="hover:underline">
+                {{ $reward['name'] }}
+            </a>
         </h3>
 
         <p class="mt-1 flex items-center gap-1 text-sm text-muted">
@@ -42,7 +43,7 @@
     </div>
 
     {{-- Points --}}
-    <x-points-chip :points="$reward['cost']" />
+    <x-points-chip :points="$reward['cost']" sign="" unit="pts" />
 
     {{-- Active Switch --}}
     <button type="button"
@@ -60,17 +61,22 @@
     {{-- Edit and Delete --}}
     <div class="flex gap-2">
 
-        <button type="button"
+        <a href="{{ route('rewards.edit', $reward) }}"
             aria-label="Edit reward"
             class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECE1] text-muted">
             <x-icon name="pencil" />
-        </button>
+        </a>
 
-        <button type="button"
-            aria-label="Delete reward"
-            class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECE1] text-muted">
-            <x-icon name="trash" />
-        </button>
+        <form method="POST" action="{{ route('rewards.destroy', $reward['id']) }}"
+            onsubmit="return confirm('Delete this reward?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit"
+                aria-label="Delete reward"
+                class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECE1] text-muted">
+                <x-icon name="trash" />
+            </button>
+        </form>
 
     </div>
 
