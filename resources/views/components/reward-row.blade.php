@@ -6,7 +6,7 @@
     $tileColor = "bg-{$color}-bg text-{$color}";
 @endphp
 
-<div class="flex flex-wrap items-center gap-4 rounded-[24px] border border-line bg-surface p-4 shadow-sm
+<div id="reward-{{ $reward['id'] }}" class="scroll-mt-6 flex flex-wrap items-center gap-4 rounded-[24px] border border-line bg-surface p-4 shadow-sm
     @if(! $reward['active']) opacity-50 @endif">
 
     {{-- Reward Icon --}}
@@ -46,17 +46,21 @@
     <x-points-chip :points="$reward['cost']" sign="" unit="pts" />
 
     {{-- Active Switch --}}
-    <button type="button"
-        role="switch"
-        aria-label="Show to customers"
-        aria-checked="{{ $reward['active'] ? 'true' : 'false' }}"
-        class="flex h-8 w-[52px] shrink-0 items-center rounded-full p-1
-        {{ $reward['active'] ? 'bg-[#6E8B4E]' : 'bg-[#D9CCBA]' }}">
+    <form method="POST" action="{{ route('rewards.toggle', $reward) }}" class="flex">
+        @csrf
+        @method('PATCH')
+        <button type="submit"
+            role="switch"
+            aria-label="Show to customers"
+            aria-checked="{{ $reward['active'] ? 'true' : 'false' }}"
+            class="flex h-8 w-[52px] shrink-0 cursor-pointer items-center rounded-full p-1
+            {{ $reward['active'] ? 'bg-[#6E8B4E]' : 'bg-[#D9CCBA]' }}">
 
-        <span class="h-6 w-6 rounded-full bg-white shadow-sm
-            {{ $reward['active'] ? 'ml-auto' : 'mr-auto' }}">
-        </span>
-    </button>
+            <span class="h-6 w-6 rounded-full bg-white shadow-sm
+                {{ $reward['active'] ? 'ml-auto' : 'mr-auto' }}">
+            </span>
+        </button>
+    </form>
 
     {{-- Edit and Delete --}}
     <div class="flex gap-2">
