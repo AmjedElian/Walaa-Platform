@@ -61,11 +61,11 @@
     {{-- Edit and Delete --}}
     <div class="flex gap-2">
 
-        <button type="button"
+        <a href="{{ route('rewards.edit', $reward) }}"
             aria-label="Edit reward"
             class="flex h-11 w-11 items-center justify-center rounded-full bg-[#F3ECE1] text-muted">
             <x-icon name="pencil" />
-        </button>
+        </a>
 
         <form method="POST" action="{{ route('rewards.destroy', $reward['id']) }}"
             onsubmit="return confirm('Delete this reward?')">
