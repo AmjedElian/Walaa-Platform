@@ -75,6 +75,15 @@ class RewardController extends Controller
         return redirect()->route('rewards.index');
     }
 
+    // PATCH /cashier/rewards/{reward}/toggle  - show or hide the reward for customers
+    public function toggle(Reward $reward)
+    {
+        $reward->update(['active' => ! $reward->active]);
+
+        // Go back to the same row in the list
+        return redirect()->route('rewards.index')->withFragment('reward-' . $reward->id);
+    }
+
     // DELETE /cashier/rewards/{reward}  (Nesreen)
     public function destroy(Reward $reward)
     {

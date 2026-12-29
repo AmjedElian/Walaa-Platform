@@ -16,6 +16,9 @@ Route::get('/cashier/qr', [CashierQrController::class, 'index'])->name('cashier.
 // Rewards CRUD: 7 routes named rewards.index, rewards.create, rewards.store ...
 Route::prefix('cashier')->group(function () {
     Route::resource('rewards', RewardController::class);
+
+    // Active / inactive switch in the rewards list
+    Route::patch('rewards/{reward}/toggle', [RewardController::class, 'toggle'])->name('rewards.toggle');
 });
 
 Route::get('/me', [CustomerHomeController::class, 'index'])->name('customer.home');
