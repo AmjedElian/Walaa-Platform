@@ -5,7 +5,7 @@
         $cashier = \App\Support\SampleData::cashier();
         $tabs = [
             ['route' => 'cashier.qr',      'label' => 'Generate QR', 'icon' => 'qr-code'],
-            ['route' => 'cashier.rewards', 'label' => 'Rewards',     'icon' => 'gift'],
+            ['route' => 'rewards.index',   'label' => 'Rewards',     'icon' => 'gift'],
         ];
     @endphp
 

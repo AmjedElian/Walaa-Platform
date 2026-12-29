@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Support\SampleData;
 use Illuminate\Http\Request;
+use App\Models\Reward;
 
 class CustomerHomeController extends Controller
 {
@@ -16,12 +17,9 @@ class CustomerHomeController extends Controller
     {
         $customer = SampleData::customer();
 
-        $rewards = collect(SampleData::rewards())
-            ->where('active', true)   // hidden rewards are not shown to customers
-            ->sortBy('cost')          // cheapest first
-            ->values()
-            ->all();
-
+        $rewards = Reward::where('active', true)
+    ->orderBy('cost')
+    ->get();
         $hour = now('Asia/Amman')->hour;
         $greeting = match (true) {
             $hour < 12 => 'Good morning,',
